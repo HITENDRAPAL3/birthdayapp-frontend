@@ -41,7 +41,11 @@ const Settings = () => {
         settingsApi.get(),
         categoryApi.getAll(),
       ]);
-      setSettings(settingsRes.data.data);
+      const fetchedSettings = settingsRes.data.data;
+      setSettings(prev => ({
+        ...fetchedSettings,
+        timezone: fetchedSettings.timezone || prev.timezone || 'UTC'
+      }));
       setCategories(categoriesRes.data.data || []);
     } catch (error) {
       toast.error('Failed to load settings');
@@ -305,7 +309,7 @@ const Settings = () => {
                     )}
                   </select>
                   <p className="text-xs text-dark-500">
-                    Current time in selected zone: {new Date().toLocaleTimeString('en-US', { timeZone: settings.timezone })}
+                    Current time in selected zone: {new Date().toLocaleTimeString('en-US', { timeZone: settings.timezone || 'UTC' })}
                   </p>
                 </div>
               </div>
