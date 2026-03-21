@@ -1,6 +1,15 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+/** Backend serves controllers under /api/*. Accept origin-only env (Render) or full base including /api. */
+function resolveApiBaseUrl() {
+  const raw = import.meta.env.VITE_API_BASE_URL?.trim();
+  if (!raw) return '/api';
+  const base = raw.replace(/\/+$/, '');
+  if (base.endsWith('/api')) return base;
+  return `${base}/api`;
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 // Create axios instance with default config
 const api = axios.create({
