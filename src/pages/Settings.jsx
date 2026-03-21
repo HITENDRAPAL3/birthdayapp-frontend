@@ -28,6 +28,7 @@ const Settings = () => {
     emailEnabled: true,
     emailTemplate: '',
     notificationTime: '08:00',
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC',
   });
 
   useEffect(() => {
@@ -268,6 +269,45 @@ const Settings = () => {
                 <p className="text-xs text-dark-500 mt-2">
                   Notifications are sent at the start of the selected hour.
                 </p>
+              </div>
+
+              {/* Timezone */}
+              <div className="card animate-slide-up animate-delay-350">
+                <label className="label flex items-center gap-2">
+                  <div className="p-1.5 bg-primary-500/20 rounded-lg">
+                    <Clock size={16} className="text-primary-400" />
+                  </div>
+                  System Timezone
+                </label>
+                <p className="text-sm text-dark-400 mb-4">
+                  Confirm your local timezone to ensure reminders are sent at the right time.
+                </p>
+                <div className="flex flex-col gap-2">
+                  <select
+                    name="timezone"
+                    value={settings.timezone || 'UTC'}
+                    onChange={handleChange}
+                    className="input w-full"
+                  >
+                    <option value="UTC">UTC (Universal Coordinated Time)</option>
+                    <option value="Asia/Kolkata">Asia/Kolkata (IST - India)</option>
+                    <option value="America/New_York">America/New_York (EST/EDT)</option>
+                    <option value="America/Los_Angeles">America/Los_Angeles (PST/PDT)</option>
+                    <option value="Europe/London">Europe/London (GMT/BST)</option>
+                    <option value="Europe/Paris">Europe/Paris (CET/CEST)</option>
+                    <option value="Asia/Tokyo">Asia/Tokyo (JST)</option>
+                    <option value="Australia/Sydney">Australia/Sydney (AEST/AEDT)</option>
+                    {/* Add local timezone if not in list */}
+                    {![ 'UTC', 'Asia/Kolkata', 'America/New_York', 'America/Los_Angeles', 'Europe/London', 'Europe/Paris', 'Asia/Tokyo', 'Australia/Sydney'].includes(Intl.DateTimeFormat().resolvedOptions().timeZone) && (
+                      <option value={Intl.DateTimeFormat().resolvedOptions().timeZone}>
+                        {Intl.DateTimeFormat().resolvedOptions().timeZone} (Local)
+                      </option>
+                    )}
+                  </select>
+                  <p className="text-xs text-dark-500">
+                    Current time in selected zone: {new Date().toLocaleTimeString('en-US', { timeZone: settings.timezone })}
+                  </p>
+                </div>
               </div>
 
               {/* Email Template */}
